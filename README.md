@@ -24,7 +24,7 @@ Muita gente sabe o que quer pedir a uma IA, mas não sabe estruturar o pedido. O
 - Nenhuma dependência externa.
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/luizoads/Prompt-Organizer
 cd prompt-organizer
 ```
 
