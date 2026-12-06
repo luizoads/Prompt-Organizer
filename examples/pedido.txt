@@ -1,0 +1,3 @@
+Quero aprender o conceito de recursão em Python.
+Sou iniciante e já sei o básico de funções e laços.
+Me explique com exemplos simples, sem usar termos muito técnicos.
