@@ -1,161 +1,164 @@
 # Prompt Organizer
 
-Ferramenta de linha de comando, leve e **100% offline**, que transforma um pedido escrito informalmente em um prompt organizado e estruturado em Markdown, pronto para ser copiado e enviado a qualquer IA.
+A lightweight, **fully offline** command-line tool that turns a request written informally into an organized, structured Markdown prompt, ready to be copied and sent to any AI.
 
-> **A versão 0.1 não usa inteligência artificial nem APIs.** Ela escolhe o template com regras e palavras-chave. Ela não responde ao seu pedido: apenas o reorganiza.
+> **Version 0.1 uses no artificial intelligence and no APIs.** Templates are selected with rules and keywords. The tool does not answer your request: it only reorganizes it.
 
-## Problema que resolve
+## The problem
 
-Muita gente sabe o que quer pedir a uma IA, mas não sabe estruturar o pedido. O Prompt Organizer pega o texto como você o escreveu, preserva-o integralmente e o encaixa em um modelo com objetivo, contexto, diretrizes e formato de saída esperado.
+Many people know what they want to ask an AI but not how to structure the request. Prompt Organizer takes the text exactly as you wrote it, preserves it in full, and places it in a template with an objective, context, guidelines and an expected output format.
 
-## Funcionalidades da v0.1
+## Features (v0.1)
 
-- Lê um arquivo `.txt` (UTF-8) com o pedido.
-- Classifica o tipo provável da tarefa por palavras-chave: `study`, `creation`, `analysis`, `summary`, `review` ou `general`.
-- Gera um prompt em Markdown com seções fixas por template.
-- Preserva o texto original, sem alterações de conteúdo.
-- Permite escolher o tipo manualmente (`--type`) e o caminho de saída (`-o`).
-- Pede confirmação antes de sobrescrever um arquivo existente.
-- Usa apenas a biblioteca padrão do Python.
+- Reads a `.txt` file (UTF-8) containing the request.
+- Classifies the probable task type by keywords: `study`, `creation`, `analysis`, `summary`, `review` or `general`.
+- Generates a Markdown prompt with fixed sections per template.
+- Preserves the original text, with no content changes.
+- Lets you pick the type manually (`--type`) and the output path (`-o`).
+- Asks for confirmation before overwriting an existing file.
+- Recognizes keywords in English and Portuguese.
+- Uses only the Python standard library.
 
-## Requisitos
+## Requirements
 
-- Python 3.10 ou superior.
-- Nenhuma dependência externa.
+- Python 3.10 or higher.
+- No external dependencies.
 
 ```bash
 git clone https://github.com/luizoads/Prompt-Organizer
 cd prompt-organizer
 ```
 
-## Como executar
+## Usage
 
 ```bash
-python main.py pedido.txt
+python main.py request.txt
 ```
 
-Isso gera `pedido.md` ao lado do arquivo original.
+This creates `request.md` next to the original file.
 
-### Exemplos de uso
+### CLI examples
 
 ```bash
-# Saída automática (pedido.txt -> pedido.md)
-python main.py pedido.txt
+# Automatic output name (request.txt -> request.md)
+python main.py request.txt
 
-# Caminho de saída personalizado (deve terminar em .md)
-python main.py pedido.txt -o meu_prompt.md
+# Custom output path (must end in .md)
+python main.py request.txt -o my_prompt.md
 
-# Escolher o template manualmente (prevalece sobre a classificação)
-python main.py pedido.txt --type summary
+# Choose the template manually (overrides the classifier)
+python main.py request.txt --type summary
 
-# Sobrescrever sem perguntar (útil em scripts)
-python main.py pedido.txt -y
+# Overwrite without asking (useful in scripts)
+python main.py request.txt -y
 ```
 
-Tipos disponíveis: `study`, `creation`, `analysis`, `summary`, `review`, `general`.
+Available types: `study`, `creation`, `analysis`, `summary`, `review`, `general`.
 
-### Códigos de saída
+### Exit codes
 
-| Código | Significado |
-|-------:|-------------|
-| 0 | Sucesso |
-| 1 | Erro no arquivo de entrada (inexistente, extensão inválida, vazio, não UTF-8) |
-| 2 | Uso incorreto dos argumentos |
-| 3 | Erro no arquivo de saída (extensão, pasta inexistente, falha ao gravar) |
-| 4 | Operação cancelada na confirmação de sobrescrita |
+| Code | Meaning |
+|-----:|---------|
+| 0 | Success |
+| 1 | Input file error (missing, invalid extension, empty, not UTF-8) |
+| 2 | Invalid command-line usage |
+| 3 | Output file error (extension, missing folder, write failure) |
+| 4 | Cancelled at the overwrite confirmation |
 
-## Exemplo de entrada e saída
+## Input and output example
 
-Entrada (`examples/pedido.txt`):
+Input (`examples/request.txt`):
 
 ```text
-Quero aprender o conceito de recursão em Python.
-Sou iniciante e já sei o básico de funções e laços.
-Me explique com exemplos simples, sem usar termos muito técnicos.
+I want to learn the concept of recursion in Python.
+I'm a beginner and I already know the basics of functions and loops.
+Explain it with simple examples, without too much technical jargon.
 ```
 
-Comando:
+Command:
 
 ```bash
-python main.py examples/pedido.txt
+python main.py examples/request.txt
 ```
 
-Saída (`examples/pedido.md`):
+Output (`examples/request.md`):
 
 ````markdown
-# Prompt: Estudo e aprendizagem
+# Prompt: Study and learning
 
-## Objetivo
+## Objective
 
-Ajudar a compreender o assunto descrito no pedido abaixo, com explicações didáticas e foco no entendimento.
+Help me understand the subject described in the request below, with didactic explanations focused on comprehension.
 
-## Contexto e pedido original
+## Context and original request
 
-Pedido do usuário, preservado sem alterações:
+User's request, preserved unchanged:
 
 ```text
-Quero aprender o conceito de recursão em Python.
-Sou iniciante e já sei o básico de funções e laços.
-Me explique com exemplos simples, sem usar termos muito técnicos.
+I want to learn the concept of recursion in Python.
+I'm a beginner and I already know the basics of functions and loops.
+Explain it with simple examples, without too much technical jargon.
 ```
 
-## Diretrizes
+## Guidelines
 
-- Explique os conceitos de maneira clara.
-- Priorize a compreensão, não apenas a resposta final.
-- Utilize exemplos quando forem úteis.
-- Respeite o nível de conhecimento indicado pelo usuário.
+- Explain the concepts clearly.
+- Prioritize understanding, not just the final answer.
+- Use examples when they are helpful.
+- Respect the knowledge level indicated by the user.
 
-## Formato de saída esperado
+## Expected output format
 
-- Explicação organizada, do mais simples ao mais detalhado.
-- Exemplos quando ajudarem a compreender.
-- Se o pedido envolver exercícios, mostre o raciocínio passo a passo.
+- A well-organized explanation, from the simplest ideas to the most detailed.
+- Examples where they help understanding.
+- If the request involves exercises, show the reasoning step by step.
 ````
 
-## Como funciona a classificação
+## How classification works
 
-O classificador (`src/prompt_organizer/classifier.py`) é simples e previsível:
+The classifier (`src/prompt_organizer/classifier.py`) is simple and predictable:
 
-1. O texto e as palavras-chave são normalizados: minúsculas e sem acentos.
-2. Cada palavra-chave é procurada como **palavra ou expressão completa** (`aula` não casa com `saulado`).
-3. Cada palavra-chave encontrada soma seu peso à categoria, uma única vez: **1** para palavras genéricas (`criar`, `avaliar`), **2** para específicas (`resumir`, `conceito`) e **3** para expressões (`me explique`, `principais pontos`).
-4. Vence a categoria com maior pontuação.
-5. Em caso de **empate** ou **nenhuma evidência**, usa-se o template `general`.
+1. The text and the keywords are normalized: lowercase, no accents.
+2. Each keyword is searched as a **whole word or phrase** (`lesson` does not match `lessonx`).
+3. Each keyword found adds its weight to its category, once: **1** for generic words (`create`, `evaluate`), **2** for specific ones (`summarize`, `concept`) and **3** for phrases (`teach me`, `key points`).
+4. The category with the highest score wins.
+5. On a **tie** or with **no evidence**, the `general` template is used.
 
-Assim, uma palavra genérica não supera sinais mais específicos: em "Crie um resumo do capítulo", `crie` vale 1 e `resumo` vale 2, então o tipo é `summary`.
+This way a generic word does not outweigh more specific signals: in "Create a summary of the chapter", `create` is worth 1 and `summary` is worth 2, so the type is `summary`.
 
-Para ajustar o comportamento, edite apenas o dicionário `KEYWORDS` em `classifier.py`. O classificador não conhece templates nem Markdown, então pode ser trocado por outro sistema no futuro.
+To tune the behavior, edit only the keyword tables in `classifier.py` (English and Portuguese are kept separate). The classifier knows nothing about templates or Markdown, so it can be replaced by another system in the future.
 
-## Limitações conhecidas
+## Known limitations
 
-- A classificação usa palavras-chave, não compreensão do significado. Frases ambíguas ou sem palavras reconhecidas caem no template `general`.
-- Só as formas de palavras listadas em `KEYWORDS` são reconhecidas (por exemplo, `resuma` e `resumir`, mas não `resumindo`).
-- Pedidos que misturam várias tarefas com o mesmo peso resultam em `general`; use `--type` para decidir.
-- Aceita apenas arquivos `.txt` em UTF-8; as quebras de linha são normalizadas para `\n`.
-- O texto dos templates está em português.
+- Classification is keyword-based, not semantic. Ambiguous sentences, or ones with no recognized words, fall back to the `general` template.
+- Only the word forms listed in the keyword tables are recognized (for example `summarize` and `summary`, but not `summarizing`).
+- Requests mixing several tasks with equal weight result in `general`; use `--type` to decide.
+- Only UTF-8 `.txt` files are accepted; line endings are normalized to `\n`.
+- Generated prompts (template text) are in English.
 
-## Testes
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Os testes não dependem de internet nem de serviços externos.
+The tests need no internet connection or external services.
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 prompt-organizer/
-├── main.py                      # ponto de entrada (python main.py ...)
+├── main.py                      # entry point (python main.py ...)
 ├── src/prompt_organizer/
-│   ├── main.py                  # CLI e coordenação do fluxo
-│   ├── parser.py                # leitura e validação do arquivo de entrada
-│   ├── classifier.py            # classificação por palavras-chave
-│   ├── templates.py             # templates por categoria
-│   └── formatter.py             # montagem do Markdown final
+│   ├── main.py                  # CLI and workflow coordination
+│   ├── parser.py                # input file reading and validation
+│   ├── classifier.py            # keyword-based classification
+│   ├── templates.py             # per-category templates
+│   └── formatter.py             # final Markdown assembly
 ├── tests/
-├── examples/pedido.txt
+├── examples/
+│   ├── request.txt
+│   └── request_pt.txt
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -163,14 +166,14 @@ prompt-organizer/
 
 ## Roadmap
 
-Nada abaixo está implementado na v0.1.
+None of the items below is implemented in v0.1.
 
-- **v0.1.1**: modo interativo e melhorias de usabilidade.
-- **v0.2**: novos templates e configuração personalizada de palavras-chave.
-- **v0.5**: interface gráfica simples.
-- **v1.0**: integração opcional com uma API de IA para interpretação semântica e aprimoramento dos prompts.
-- **v2.0**: suporte a múltiplos provedores, documentos adicionais e funcionalidades mais avançadas.
+- **v0.1.1**: interactive mode and usability improvements.
+- **v0.2**: new templates and custom keyword configuration.
+- **v0.5**: simple graphical interface.
+- **v1.0**: optional integration with an AI API for semantic interpretation and prompt enhancement.
+- **v2.0**: support for multiple providers, additional document types and more advanced features.
 
-## Licença
+## License
 
-MIT. Veja o arquivo [LICENSE](LICENSE).
+MIT. See the [LICENSE](LICENSE) file.
